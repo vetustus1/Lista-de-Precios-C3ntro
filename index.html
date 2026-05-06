@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lista de Precios — Fast Market Telecom CDMX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --black:#0A0A0A; --dark-green:#3B4A2D; --mid-green:#5A6E3A;
+  --light-green:#8FA660; --pale-green:#C8D9A8;
+  --off-white:#F4F4F0; --card-bg:#FFFFFF; --border:#E2E8D8;
+  --text-main:#1A1A1A; --text-muted:#6B7A5A; --price-color:#2D3D1A;
+  --font-display:'Bebas Neue',sans-serif; --font-body:'DM Sans',sans-serif;
+  --shadow-hover:0 8px 28px rgba(59,74,45,.18);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);background:var(--off-white);color:var(--text-main);min-height:100vh;overflow-x:hidden}
+
+/* HEADER */
+.site-header{background:var(--black);position:sticky;top:0;z-index:100;padding:0 2rem;display:flex;align-items:center;justify-content:space-between;height:60px;border-bottom:3px solid var(--dark-green)}
+.logo-area{display:flex;align-items:center;gap:.85rem}
+.logo-badge{background:var(--dark-green);color:#fff;font-family:var(--font-display);font-size:1.45rem;letter-spacing:.08em;padding:.15rem .65rem;border-radius:4px}
+.store-label{color:var(--pale-green);font-size:.72rem;font-weight:500;letter-spacing:.13em;text-transform:uppercase}
+.header-right{display:flex;align-items:center;gap:.45rem;color:#555;font-size:.72rem;letter-spacing:.04em}
+.dot{width:6px;height:6px;background:var(--light-green);border-radius:50%}
+
+/* HERO */
+.hero{background:var(--dark-green);background-image:repeating-linear-gradient(45deg,transparent,transparent 28px,rgba(255,255,255,.022) 28px,rgba(255,255,255,.022) 29px);padding:3rem 2rem 2.2rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(143,166,96,.22) 0%,transparent 68%);pointer-events:none}
+.hero-eyebrow{display:inline-block;background:rgba(143,166,96,.18);border:1px solid var(--light-green);color:var(--pale-green);font-size:.7rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;padding:.28rem .9rem;border-radius:50px;margin-bottom:1.1rem}
+.hero h1{font-family:var(--font-display);font-size:clamp(2.8rem,8vw,5.2rem);color:#fff;letter-spacing:.05em;line-height:1;margin-bottom:.45rem}
+.hero h1 span{color:var(--light-green)}
+.hero-sub{color:var(--pale-green);font-size:.88rem;font-weight:300;opacity:.8;margin-bottom:1.8rem}
+.hero-stats{display:flex;justify-content:center;gap:2.5rem;flex-wrap:wrap}
+.hero-stat{text-align:center}
+.hero-stat strong{display:block;font-family:var(--font-display);font-size:2rem;color:#fff;letter-spacing:.04em;line-height:1}
+.hero-stat span{font-size:.68rem;color:var(--pale-green);letter-spacing:.1em;text-transform:uppercase;font-weight:500}
+
+/* SEARCH */
+.search-wrap{background:var(--black);padding:1rem 2rem;display:flex;align-items:center;gap:1rem;position:sticky;top:60px;z-index:90;border-bottom:1px solid #1c1c1c}
+.search-box{flex:1;max-width:500px;position:relative}
+.search-box input{width:100%;background:#181818;border:1.5px solid #2e2e2e;border-radius:8px;color:#fff;font-family:var(--font-body);font-size:.88rem;padding:.58rem 1rem .58rem 2.5rem;outline:none;transition:border-color .2s}
+.search-box input:focus{border-color:var(--light-green)}
+.search-box input::placeholder{color:#484848}
+.search-icon{position:absolute;left:.72rem;top:50%;transform:translateY(-50%);font-size:.95rem;pointer-events:none}
+.result-count{color:#4a4a4a;font-size:.76rem;white-space:nowrap}
+.result-count em{color:var(--light-green);font-style:normal;font-weight:600}
+
+/* CAT NAV */
+.cat-nav{background:var(--black);padding:.5rem 2rem .9rem;display:flex;gap:.45rem;flex-wrap:wrap;border-bottom:1px solid #1c1c1c}
+.cat-pill{background:#161616;border:1.5px solid #2a2a2a;color:#777;font-family:var(--font-body);font-size:.68rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:.28rem .75rem;border-radius:50px;cursor:pointer;transition:all .17s;white-space:nowrap}
+.cat-pill:hover,.cat-pill.active{background:var(--dark-green);border-color:var(--light-green);color:var(--pale-green)}
+
+/* MAIN */
+.main{max-width:1100px;margin:0 auto;padding:2.2rem 1.5rem 4rem}
+
+/* SECTION */
+.cat-section{margin-bottom:2.4rem;animation:fadeUp .32s ease both}
+.cat-section.hidden{display:none}
+@keyframes fadeUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.cat-header{display:flex;align-items:center;gap:.8rem;margin-bottom:.9rem;padding-bottom:.55rem;border-bottom:2px solid var(--border)}
+.cat-icon{width:38px;height:38px;background:var(--dark-green);border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+.cat-title{font-family:var(--font-display);font-size:1.45rem;letter-spacing:.06em;color:var(--dark-green);line-height:1}
+.cat-count{margin-left:auto;background:var(--pale-green);color:var(--dark-green);font-size:.65rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:.18rem .55rem;border-radius:50px}
+
+/* GRID */
+.product-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:.75rem}
+
+/* CARD */
+.product-card{background:var(--card-bg);border:1.5px solid var(--border);border-radius:10px;padding:.9rem 1rem;display:flex;flex-direction:column;gap:.45rem;transition:transform .17s,box-shadow .17s,border-color .17s;position:relative;overflow:hidden}
+.product-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:var(--light-green);transform:scaleX(0);transform-origin:left;transition:transform .2s ease}
+.product-card:hover{transform:translateY(-3px);box-shadow:var(--shadow-hover);border-color:var(--pale-green)}
+.product-card:hover::before{transform:scaleX(1)}
+.product-card.hidden{display:none}
+.product-name{font-size:.82rem;font-weight:500;color:var(--text-main);line-height:1.35;flex:1}
+.product-price{font-family:var(--font-display);font-size:1.6rem;letter-spacing:.04em;color:var(--price-color);line-height:1}
+.product-price .currency{font-family:var(--font-body);font-size:.62rem;font-weight:700;vertical-align:super;letter-spacing:0;color:var(--mid-green);margin-right:.08rem}
+.product-price .cents{font-family:var(--font-body);font-size:.68em;vertical-align:baseline;color:var(--mid-green)}
+.product-sku{font-size:.63rem;color:#c0c0c0;letter-spacing:.04em;font-family:'Courier New',monospace}
+
+/* NO RESULTS */
+.no-results{text-align:center;padding:4rem 2rem;display:none}
+.no-results.visible{display:block}
+.no-results .nr-icon{font-size:3rem;display:block;margin-bottom:1rem}
+.no-results p{color:var(--text-muted);font-size:1rem}
+
+/* FOOTER */
+.site-footer{background:var(--black);border-top:3px solid var(--dark-green);padding:1.3rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem}
+.footer-brand{font-family:var(--font-display);font-size:1.05rem;color:var(--light-green);letter-spacing:.1em}
+.footer-meta{font-size:.7rem;color:#444;letter-spacing:.04em}
+.footer-legal{font-size:.65rem;color:#383838;text-align:right}
+
+@media(max-width:600px){
+  .hero{padding:2.2rem 1rem 1.8rem} .hero-stats{gap:1.4rem}
+  .search-wrap{padding:.7rem 1rem} .cat-nav{padding:.4rem 1rem .7rem}
+  .main{padding:1.4rem 1rem 3rem}
+  .product-grid{grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:.55rem}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="logo-area">
+    <div class="logo-badge">FAST Market</div>
+    <div class="store-label">Telecom · CDMX</div>
+  </div>
+  <div class="header-right"><span class="dot"></span>Lista de Precios Vigente</div>
+</header>
+
+<section class="hero">
+  <div class="hero-eyebrow">Tienda Telecom · CDMX</div>
+  <h1>LISTA DE <span>PRECIOS</span></h1>
+  <p class="hero-sub">Precios en pesos mexicanos · Actualizado mayo 2026</p>
+  <div class="hero-stats">
+    <div class="hero-stat"><strong id="stat-skus">167</strong><span>Productos</span></div>
+    <div class="hero-stat"><strong id="stat-cats">23</strong><span>Categorías</span></div>
+    <div class="hero-stat"><strong>MXN</strong><span>Moneda</span></div>
+  </div>
+</section>
+
+<div class="search-wrap">
+  <div class="search-box">
+    <span class="search-icon">🔍</span>
+    <input type="text" id="search-input" placeholder="Buscar producto o código de barras…" autocomplete="off">
+  </div>
+  <div class="result-count" id="result-count"><em>167</em> productos</div>
+</div>
+
+<nav class="cat-nav" id="cat-nav">
+  <button class="cat-pill active" data-cat="all">Todos</button>
+</nav>
+
+<main class="main" id="main-content"></main>
+
+<div class="no-results" id="no-results">
+  <span class="nr-icon">🔍</span>
+  <p>No se encontraron productos para "<strong id="no-term"></strong>"</p>
+</div>
+
+<footer class="site-footer">
+  <div class="footer-brand">FAST Market by Easy</div>
+  <div class="footer-meta">Actualización: Mayo 2026 · Telecom CDMX</div>
+  <div class="footer-legal">Precios sujetos a cambio sin previo aviso.<br>Solo para consulta interna y clientes.</div>
+</footer>
+
+<script>
+// ══════════════════════════════════════════════════════════════════════
+// DATOS — fuente: Lista_de_Precios_Mayo_2026.xlsx (sistema Soft-Line)
+// Para actualizar: proporciona el nuevo reporte de ventas al asistente
+// ══════════════════════════════════════════════════════════════════════
+const PRODUCTS = [
+  // ── Abarrotes ─────────────────────────────────────────────────────
+  {codigo:"7501045401836",nombre:"Atún Dolores Ensalada de Atún y Mayonesa Pouch 110 gr.",precio:29.80,cat:"Abarrotes"},
+  // ── Agua ──────────────────────────────────────────────────────────
+  {codigo:"7501055310883",nombre:"Agua Natural Purificada Ciel 1lt",precio:19.00,cat:"Agua"},
+  {codigo:"758104007516", nombre:"Agua Bonafont 500 ml",precio:8.85,cat:"Agua"},
+  // ── Barras ────────────────────────────────────────────────────────
+  {codigo:"7500533026933",nombre:"Barra Proteína con Cacahuate MM 35 gr.",precio:14.50,cat:"Barras"},
+  {codigo:"047495605129", nombre:"Fig Bar Nature's Bakery Frambuesa y Mora Azul 56.7 gr.",precio:16.00,cat:"Barras"},
+  {codigo:"16000506497",  nombre:"Fiber One 25 g",precio:18.00,cat:"Barras"},
+  {codigo:"096619188123", nombre:"Barra de Nueces Kirkland",precio:19.00,cat:"Barras"},
+  {codigo:"7712486248",   nombre:"Barra Dasavena Granola",precio:16.00,cat:"Barras"},
+  {codigo:"7501030474722",nombre:"Marinela Barritas Fresa 55 g",precio:14.00,cat:"Barras"},
+  {codigo:"96619016211",  nombre:"Barra de Proteína Kirkland Sin Gluten",precio:19.80,cat:"Barras"},
+  {codigo:"7501008076521",nombre:"Rice Krispies Treats 22 gr.",precio:9.00,cat:"Barras"},
+  {codigo:"7501030423522",nombre:"Barra Bran Frut Fresa 40 gr.",precio:11.50,cat:"Barras"},
+  {codigo:"7503015772076",nombre:"Nature Valley Sweet and Salty",precio:17.50,cat:"Barras"},
+  {codigo:"16000346987",  nombre:"Barra Nature Valley Crunchy Oats And Honey",precio:12.73,cat:"Barras"},
+  // ── Bebidas sin gas ───────────────────────────────────────────────
+  {codigo:"7501125144851",nombre:"Electrolit 625 ml",precio:38.00,cat:"Bebidas sin gas"},
+  {codigo:"7503006575785",nombre:"Acapulcoco 1lt Agua de Coco Orgánica",precio:75.00,cat:"Bebidas sin gas"},
+  {codigo:"7501125174797",nombre:"Electrolit Mora Azul 625 ml",precio:38.00,cat:"Bebidas sin gas"},
+  // ── Café ──────────────────────────────────────────────────────────
+  {codigo:"7506475114172",nombre:"Starbucks Café Frappuccino 280 ml",precio:45.00,cat:"Café"},
+  {codigo:"96619226504",  nombre:"Kirkland Cold Brew Coffee 100% Colombian 11 oz",precio:39.50,cat:"Café"},
+  // ── Cereal ────────────────────────────────────────────────────────
+  {codigo:"7501008041291",nombre:"Kellogg's Froot Loops 43.6 oz",precio:19.00,cat:"Cereal"},
+  {codigo:"7501008010006",nombre:"Corn Pops Cereal 30 g",precio:19.00,cat:"Cereal"},
+  {codigo:"7501008066584",nombre:"Cereal Zucaritas Chocolate 30 gr.",precio:19.00,cat:"Cereal"},
+  // ── Chips ─────────────────────────────────────────────────────────
+  {codigo:"7500478018925",nombre:"Fritos Sal/Limón 38 gr. Sabritas",precio:18.15,cat:"Chips"},
+  {codigo:"7500326297816",nombre:"Palomitas Slim Pop Sal de Mar 18 gr.",precio:20.00,cat:"Chips"},
+  {codigo:"7503036787028",nombre:"Palomitas Slim Pop Cheddar 18 gr.",precio:20.00,cat:"Chips"},
+  {codigo:"829515304935", nombre:"Garden Veggie Straws Ranch",precio:25.00,cat:"Chips"},
+  {codigo:"7500326297823",nombre:"Palomitas Slim Pop Limón y Sal 18 gr.",precio:20.00,cat:"Chips"},
+  {codigo:"757528027148", nombre:"Chips Fuego Barcel 42 g",precio:22.50,cat:"Chips"},
+  {codigo:"7500326297878",nombre:"Palomitas Slim Pop Mezcla de Chiles 18 gr.",precio:20.00,cat:"Chips"},
+  {codigo:"7503013543289",nombre:"Susalia Botana Horneadas",precio:25.00,cat:"Chips"},
+  {codigo:"7500478001620",nombre:"Sabritas Rancheritos 40 g",precio:19.31,cat:"Chips"},
+  {codigo:"7500478024827",nombre:"Sabritas Original 40 g",precio:23.26,cat:"Chips"},
+  {codigo:"757528027117", nombre:"Chips Jalapeño Barcel 42 g",precio:22.50,cat:"Chips"},
+  {codigo:"757528027100", nombre:"Barcel Chips Sal de Mar 42 g",precio:22.50,cat:"Chips"},
+  {codigo:"7501008071342",nombre:"Pringles Mini Sabores Surtidos 35 gr.",precio:25.00,cat:"Chips"},
+  {codigo:"7500478024940",nombre:"Doritos Nacho 48-54 g",precio:20.00,cat:"Chips"},
+  {codigo:"7500478018628",nombre:"Tostitos Salsa Verde 57-65 gr.",precio:22.00,cat:"Chips"},
+  {codigo:"7500478024803",nombre:"Cheetos Torciditos 56 g",precio:21.00,cat:"Chips"},
+  {codigo:"7500463970900",nombre:"Palomitas Slim Pop Mezcla Sweet & Salty 25 gr.",precio:20.00,cat:"Chips"},
+  {codigo:"7503013543548",nombre:"Susalia Botana Horneadas (pq. chico)",precio:25.00,cat:"Chips"},
+  {codigo:"7500478027460",nombre:"Ruffles Queso 45 gr.",precio:18.15,cat:"Chips"},
+  {codigo:"7500478024810",nombre:"Cheetos Xtra Flamin Hot 44 gr.",precio:21.00,cat:"Chips"},
+  {codigo:"7501000164370",nombre:"Takis Original 56 g",precio:22.50,cat:"Chips"},
+  {codigo:"829515304942", nombre:"Garden Veggie Wavy Chips Sal de Mar",precio:25.00,cat:"Chips"},
+  {codigo:"7501011130272",nombre:"Doritos Xtra Flamin Hot 58 gr.",precio:24.00,cat:"Chips"},
+  {codigo:"7501011143753",nombre:"Cheetos Flamin Hot 58 gr.",precio:21.00,cat:"Chips"},
+  {codigo:"7500478026036",nombre:"Doritos Dinamita Flamin Hot 70 g",precio:28.50,cat:"Chips"},
+  {codigo:"7501030424536",nombre:"Takis Fuego 56 g",precio:22.50,cat:"Chips"},
+  {codigo:"7500478002009",nombre:"Churrumais con Limoncito 36 gr.",precio:15.00,cat:"Chips"},
+  // ── Chocolate ─────────────────────────────────────────────────────
+  {codigo:"7506174512248",nombre:"Snickers 48 gr.",precio:32.00,cat:"Chocolate"},
+  {codigo:"7506174512200",nombre:"Milky Way 48 g",precio:32.00,cat:"Chocolate"},
+  {codigo:"7891000248362",nombre:"Kit Kat 41.5 g",precio:29.00,cat:"Chocolate"},
+  {codigo:"7501024530274",nombre:"Chocolate Hershey's Amargo Zero Sugar 17 gr.",precio:18.75,cat:"Chocolate"},
+  {codigo:"7898024397915",nombre:"Nutella B-Ready 22 g",precio:26.00,cat:"Chocolate"},
+  {codigo:"7502271917481",nombre:"M&M's Cacahuate 37.5 g",precio:30.00,cat:"Chocolate"},
+  {codigo:"75074968",     nombre:"Muibon Roll 22 g",precio:9.00,cat:"Chocolate"},
+  // ── Condimento ────────────────────────────────────────────────────
+  {codigo:"633148101584", nombre:"Salsa Tajín Clásica 80 gr.",precio:33.00,cat:"Condimento"},
+  {codigo:"097339000214", nombre:"Salsa Botanera Valentina 350 ml",precio:23.00,cat:"Condimento"},
+  // ── Cuidado Personal ──────────────────────────────────────────────
+  {codigo:"7501019006647",nombre:"Toalla Sanitaria Saba Invisible Nocturna Alas 10",precio:41.00,cat:"Cuidado Personal"},
+  // ── Dulces ────────────────────────────────────────────────────────
+  {codigo:"7501011140783",nombre:"Mancha-t Rockaleta Gomitas 110 gr.",precio:28.00,cat:"Dulces"},
+  {codigo:"777780624862", nombre:"Mazapán Gigante De la Rosa 50 gr.",precio:12.00,cat:"Dulces"},
+  {codigo:"7500810004371",nombre:"Panditas Clásico 60 gr.",precio:21.00,cat:"Dulces"},
+  {codigo:"725226066660", nombre:"Pulparindo",precio:9.00,cat:"Dulces"},
+  {codigo:"7502226812960",nombre:"Skwinkles Sandía 26 g",precio:9.90,cat:"Dulces"},
+  {codigo:"725181207016", nombre:"Skwinkles Piña 26 g",precio:9.90,cat:"Dulces"},
+  {codigo:"7622210529688",nombre:"Halls Extra Strong Mentol y Eucalipto 25 g",precio:14.50,cat:"Dulces"},
+  {codigo:"719886211799", nombre:"Pelón Pelo Rico 30 gr.",precio:10.00,cat:"Dulces"},
+  {codigo:"7500478002849",nombre:"Mancha-t Rockaleta Gomitas 50 gr.",precio:18.50,cat:"Dulces"},
+  {codigo:"7501011145566",nombre:"Rockaleta Paleta Enchilada 110 g",precio:9.00,cat:"Dulces"},
+  {codigo:"7622210267863",nombre:"Halls Miel y Limón 25 g",precio:14.50,cat:"Dulces"},
+  {codigo:"7622210267818",nombre:"Halls Menta",precio:14.50,cat:"Dulces"},
+  {codigo:"7622202277214",nombre:"Mini Paleta Payaso 45 gr.",precio:13.00,cat:"Dulces"},
+  // ── Galletas ──────────────────────────────────────────────────────
+  {codigo:"7622210833662",nombre:"Galletas Oreo 114 g",precio:25.00,cat:"Galletas"},
+  {codigo:"7503038643728",nombre:"Brownie Brookie Healthy Sin Azúcar Keto 40 gr.",precio:29.88,cat:"Galletas"},
+  {codigo:"7503023769426",nombre:"Rice Cake Alquimia 22 gr.",precio:24.35,cat:"Galletas"},
+  {codigo:"7500478043804",nombre:"Galletas Emperador Chocolate 121 gr.",precio:24.00,cat:"Galletas"},
+  {codigo:"7500478021581",nombre:"Galletas Emperador Combinado 109 gr.",precio:25.00,cat:"Galletas"},
+  {codigo:"7500478022502",nombre:"Galletas Emperador Piruetas 115 gr.",precio:23.16,cat:"Galletas"},
+  {codigo:"7500478013661",nombre:"Galleta Emperador Sabor Nuez 101 g",precio:23.50,cat:"Galletas"},
+  {codigo:"7500608001650",nombre:"Quinoa Rice Cake",precio:10.00,cat:"Galletas"},
+  {codigo:"7500478022519",nombre:"Galletas Emperador Vainilla 109 gr.",precio:25.00,cat:"Galletas"},
+  {codigo:"7777288624",   nombre:"Galleta Avena Natural o Nuez Taifeld's",precio:11.80,cat:"Galletas"},
+  {codigo:"75002251",     nombre:"Marinela Polvorones 74 g",precio:16.50,cat:"Galletas"},
+  {codigo:"75002220",     nombre:"Marinela Canelitas 60 g",precio:14.00,cat:"Galletas"},
+  {codigo:"7501000601745",nombre:"Gamesa Florentinas Cajeta 83 g",precio:29.00,cat:"Galletas"},
+  {codigo:"7501000635726",nombre:"Galletas Arcoíris Gamesa 75 gr.",precio:23.00,cat:"Galletas"},
+  {codigo:"7500478001453",nombre:"Cremax de Fresa 42 g",precio:11.00,cat:"Galletas"},
+  {codigo:"7501000601738",nombre:"Gamesa Florentinas Fresa 83 g",precio:29.00,cat:"Galletas"},
+  {codigo:"7501000650811",nombre:"Cremax de Chocolate 42 gr.",precio:11.00,cat:"Galletas"},
+  {codigo:"7500478008926",nombre:"Chokis Grande 63 g",precio:23.00,cat:"Galletas"},
+  {codigo:"7502249132014",nombre:"Taifeld's Super Cookies Amaranto",precio:21.45,cat:"Galletas"},
+  {codigo:"75002268",     nombre:"Triki Trakes 51 gr.",precio:10.00,cat:"Galletas"},
+  {codigo:"7501000122301",nombre:"Galleta Príncipe 63 gr.",precio:10.00,cat:"Galletas"},
+  {codigo:"7500478001446",nombre:"Cremax de Vainilla 42 g",precio:11.00,cat:"Galletas"},
+  // ── Gaseosa ───────────────────────────────────────────────────────
+  {codigo:"75007614",     nombre:"Coca Cola Botella 600 ml",precio:24.00,cat:"Gaseosa"},
+  {codigo:"7501055320639",nombre:"Coca Cola Sin Azúcar Botella 600 ml",precio:24.00,cat:"Gaseosa"},
+  {codigo:"7501055300075",nombre:"Coca Cola Lata 355 ml",precio:23.00,cat:"Gaseosa"},
+  {codigo:"196633824387", nombre:"Agua Gasificada Kirkland Fresa Kiwi 503 ml",precio:18.50,cat:"Gaseosa"},
+  {codigo:"7501055305391",nombre:"Coca Cola Light Lata 355 ml",precio:23.00,cat:"Gaseosa"},
+  {codigo:"196633824394", nombre:"Agua Gasificada Kirkland Mango Naranja 503 ml",precio:18.50,cat:"Gaseosa"},
+  {codigo:"021136110180", nombre:"Topo Chico Limón 600 ml",precio:25.00,cat:"Gaseosa"},
+  {codigo:"196633824400", nombre:"Agua Gasificada Kirkland Frambuesa Negra 503 ml",precio:18.50,cat:"Gaseosa"},
+  {codigo:"021136016185", nombre:"Topo Chico Toronja 600 ml",precio:25.00,cat:"Gaseosa"},
+  {codigo:"7501073839854",nombre:"Peñafiel Naranjada 600 ml",precio:20.00,cat:"Gaseosa"},
+  {codigo:"21136010541",  nombre:"Agua Topo Chico 600 ml",precio:25.00,cat:"Gaseosa"},
+  {codigo:"7501055363193",nombre:"Sprite Zero Lata 355 ml",precio:24.50,cat:"Gaseosa"},
+  {codigo:"8002270566813",nombre:"San Pellegrino Clementina 330 ml",precio:33.00,cat:"Gaseosa"},
+  {codigo:"8002270496813",nombre:"San Pellegrino Aranciata 330 ml",precio:33.00,cat:"Gaseosa"},
+  {codigo:"7501073839885",nombre:"Peñafiel Limonada 600 ml",precio:20.00,cat:"Gaseosa"},
+  {codigo:"7501073841925",nombre:"Peñafiel Piñada 600 ml",precio:20.00,cat:"Gaseosa"},
+  {codigo:"8002270526817",nombre:"San Pellegrino Limonata 330 ml",precio:33.00,cat:"Gaseosa"},
+  {codigo:"7501055339983",nombre:"Sidral Mundet 600 ml",precio:20.00,cat:"Gaseosa"},
+  {codigo:"096619295197", nombre:"Agua Gasificada Kirkland Lata Limón Amarillo 355 ml",precio:14.50,cat:"Gaseosa"},
+  {codigo:"096619142569", nombre:"Agua Gasificada Kirkland Lata Toronja 355 ml",precio:14.50,cat:"Gaseosa"},
+  {codigo:"096619295203", nombre:"Agua Gasificada Kirkland Lata Limón 355 ml",precio:14.50,cat:"Gaseosa"},
+  {codigo:"7501055305629",nombre:"Sprite 600 ml",precio:22.58,cat:"Gaseosa"},
+  // ── Jugo ──────────────────────────────────────────────────────────
+  {codigo:"7501039400067",nombre:"Boing Mango Vidrio 354 ml",precio:21.00,cat:"Jugo"},
+  {codigo:"7501013107333",nombre:"Jumex Lata 460 ml Durazno",precio:24.00,cat:"Jugo"},
+  {codigo:"7501013105551",nombre:"Jumex 413 ml Mango",precio:23.00,cat:"Jugo"},
+  {codigo:"7501013107326",nombre:"Jumex Lata 460 ml Manzana",precio:24.00,cat:"Jugo"},
+  {codigo:"7501039400081",nombre:"Boing Guayaba Vidrio 354 ml",precio:21.00,cat:"Jugo"},
+  {codigo:"7501013107319",nombre:"Jumex Lata 460 ml Mango",precio:24.00,cat:"Jugo"},
+  {codigo:"7501013105568",nombre:"Jumex 413 ml Manzana",precio:23.00,cat:"Jugo"},
+  // ── Lácteos ───────────────────────────────────────────────────────
+  {codigo:"818290018304", nombre:"Chobani ZERO",precio:35.00,cat:"Lácteos"},
+  {codigo:"818290017710", nombre:"Chobani Griego Bebible Zero Fresas y Crema",precio:49.00,cat:"Lácteos"},
+  {codigo:"818290017734", nombre:"Chobani Griego Bebible Zero Moras y Vainilla",precio:49.00,cat:"Lácteos"},
+  {codigo:"7501040091407",nombre:"Yoghurt Yoplait Fresa 220 gr.",precio:19.00,cat:"Lácteos"},
+  {codigo:"7501040091230",nombre:"Yoghurt Yoplait Piña Coco 220 gr.",precio:19.00,cat:"Lácteos"},
+  {codigo:"7501055377213",nombre:"Santa Clara Lechita Capuccino 200 ml",precio:18.90,cat:"Lácteos"},
+  {codigo:"7501295600614",nombre:"Santa Clara Lechita Chocolate 200 ml",precio:18.90,cat:"Lácteos"},
+  {codigo:"7501055377190",nombre:"Santa Clara Lechita Fresa 200 ml",precio:18.90,cat:"Lácteos"},
+  {codigo:"7501055377206",nombre:"Santa Clara Lechita Vainilla 200 ml",precio:19.00,cat:"Lácteos"},
+  {codigo:"7501055915118",nombre:"Leche Alpura Clásica 200 ml",precio:19.00,cat:"Lácteos"},
+  // ── Nueces ────────────────────────────────────────────────────────
+  {codigo:"966190672237", nombre:"Botana Surtida Kirkland",precio:29.80,cat:"Nueces"},
+  {codigo:"7501308300074",nombre:"Cacahuate Japonés Nishikawa 60 gr.",precio:10.50,cat:"Nueces"},
+  {codigo:"93250",        nombre:"Nueces Surtidas 45 gr.",precio:32.00,cat:"Nueces"},
+  {codigo:"93249",        nombre:"Almendra Tostada 45-50 gr.",precio:29.00,cat:"Nueces"},
+  // ── Palomitas micro ───────────────────────────────────────────────
+  {codigo:"7501006560534",nombre:"Palomitas Extra Mantequilla Act II",precio:21.00,cat:"Palomitas micro"},
+  // ── Pan ───────────────────────────────────────────────────────────
+  {codigo:"7500810029077",nombre:"Bigotes Sabor Chocolate 80 gr.",precio:26.00,cat:"Pan"},
+  {codigo:"7501030426905",nombre:"Marinela Pay de Piña 110 gr.",precio:33.00,cat:"Pan"},
+  {codigo:"7501000123094",nombre:"Mantecadas Bimbo 2 pz.",precio:18.00,cat:"Pan"},
+  {codigo:"7501000142804",nombre:"Tiras Doraditas Tía Rosa 110 gr.",precio:26.00,cat:"Pan"},
+  {codigo:"7501030419020",nombre:"Mini Choco Roles 28 g",precio:16.00,cat:"Pan"},
+  {codigo:"7501030419099",nombre:"Mini Pingüinos",precio:10.00,cat:"Pan"},
+  {codigo:"7501030426912",nombre:"Pay con Nuez Marinela 96 gr.",precio:33.00,cat:"Pan"},
+  {codigo:"7500810020920",nombre:"Donitas Bimbo 3 pz.",precio:16.00,cat:"Pan"},
+  {codigo:"7501030474227",nombre:"Donas Bimbo 6 pz. 105 gr.",precio:30.00,cat:"Pan"},
+  {codigo:"7501030419037",nombre:"Mini Gansito 24 gr.",precio:10.00,cat:"Pan"},
+  {codigo:"7501030418399",nombre:"Donitas Bimbo 8 pz.",precio:29.50,cat:"Pan"},
+  {codigo:"7501030472698",nombre:"Bimbuñuelos Bimbo 99 gr.",precio:29.50,cat:"Pan"},
+  // ── Snack Saludable ───────────────────────────────────────────────
+  {codigo:"7500464623447",nombre:"Carne Seca Diablisima Enchilada 25 gr.",precio:43.00,cat:"Snack Saludable"},
+  {codigo:"7500464623430",nombre:"Carne Seca Diablisima Natural 25 gr.",precio:43.00,cat:"Snack Saludable"},
+  // ── Sopas ─────────────────────────────────────────────────────────
+  {codigo:"41789001956",  nombre:"Maruchan Camarón Piquín 64 g",precio:28.00,cat:"Sopas"},
+  {codigo:"041789001864", nombre:"Maruchan Habanero Camarón Limón 64 gr.",precio:28.00,cat:"Sopas"},
+  {codigo:"7503020651892",nombre:"Cup Noodles Birria Nissin 70 gr.",precio:23.00,cat:"Sopas"},
+  // ── Té ────────────────────────────────────────────────────────────
+  {codigo:"7501055358885",nombre:"Fuze Té Negro con Limón 600 ml",precio:24.00,cat:"Té"},
+  {codigo:"096619757572", nombre:"Té Verde Kirkland",precio:17.00,cat:"Té"},
+  {codigo:"613008765194", nombre:"Arizona Sandía Lata 460 ml",precio:24.00,cat:"Té"},
+  {codigo:"7501055317875",nombre:"Fuze Té Negro Durazno 600 ml",precio:23.80,cat:"Té"},
+  {codigo:"613008765224", nombre:"Arizona Mucho Mango Lata 460 ml",precio:24.00,cat:"Té"},
+  {codigo:"613008765255", nombre:"Arizona Té Verde Lata 460 ml",precio:24.00,cat:"Té"},
+  {codigo:"613008765286", nombre:"Arizona Kiwi Fresa Lata 460 ml",precio:24.00,cat:"Té"},
+  // ── Tostadas ──────────────────────────────────────────────────────
+  {codigo:"7962",         nombre:"Tostada Salma Sanissimo Sobre 18 gr.",precio:4.00,cat:"Tostadas"},
+  // ── Utensilios ────────────────────────────────────────────────────
+  {codigo:"7502238610011",nombre:"Cucharas Medianas Plástico 25 pz.",precio:18.00,cat:"Utensilios"},
+  {codigo:"7501431243200",nombre:"Plato Pastelero",precio:17.00,cat:"Utensilios"},
+  {codigo:"7502238610059",nombre:"Tenedores Chico Plástico 50 pz.",precio:19.00,cat:"Utensilios"},
+  {codigo:"7506425650194",nombre:"Servilletas",precio:18.00,cat:"Utensilios"},
+];
+
+const CAT_CFG = {
+  "Abarrotes":       {icon:"🥫",order:1},
+  "Agua":            {icon:"💧",order:2},
+  "Barras":          {icon:"💪",order:3},
+  "Bebidas sin gas": {icon:"⚡",order:4},
+  "Café":            {icon:"☕",order:5},
+  "Cereal":          {icon:"🥣",order:6},
+  "Chips":           {icon:"🍟",order:7},
+  "Chocolate":       {icon:"🍫",order:8},
+  "Condimento":      {icon:"🌶️",order:9},
+  "Cuidado Personal":{icon:"🧴",order:10},
+  "Dulces":          {icon:"🍬",order:11},
+  "Galletas":        {icon:"🍪",order:12},
+  "Gaseosa":         {icon:"🥤",order:13},
+  "Jugo":            {icon:"🧃",order:14},
+  "Lácteos":         {icon:"🥛",order:15},
+  "Nueces":          {icon:"🥜",order:16},
+  "Palomitas micro": {icon:"🍿",order:17},
+  "Pan":             {icon:"🥐",order:18},
+  "Snack Saludable": {icon:"🥩",order:19},
+  "Sopas":           {icon:"🍜",order:20},
+  "Té":              {icon:"🍵",order:21},
+  "Tostadas":        {icon:"🫓",order:22},
+  "Utensilios":      {icon:"🥄",order:23},
+};
+
+function fmtPrice(p){
+  const[int,dec]=p.toFixed(2).split('.');
+  return`<span class="currency">$</span>${int}<span class="cents">.${dec}</span>`;
+}
+
+const CATS=[...new Set(PRODUCTS.map(p=>p.cat))].sort((a,b)=>(CAT_CFG[a]?.order||99)-(CAT_CFG[b]?.order||99));
+document.getElementById('stat-skus').textContent=PRODUCTS.length;
+document.getElementById('stat-cats').textContent=CATS.length;
+
+const catNav=document.getElementById('cat-nav');
+CATS.forEach(cat=>{
+  const btn=document.createElement('button');
+  btn.className='cat-pill'; btn.dataset.cat=cat;
+  btn.textContent=`${CAT_CFG[cat]?.icon||'📦'} ${cat}`;
+  catNav.appendChild(btn);
+});
+
+const main=document.getElementById('main-content');
+CATS.forEach(cat=>{
+  const prods=PRODUCTS.filter(p=>p.cat===cat);
+  const cfg=CAT_CFG[cat]||{icon:'📦'};
+  const id=`cat-${cat.replace(/[^a-zA-Z0-9]/g,'-')}`;
+  const sec=document.createElement('section');
+  sec.className='cat-section'; sec.dataset.cat=cat; sec.id=id;
+  sec.innerHTML=`
+    <div class="cat-header">
+      <div class="cat-icon">${cfg.icon}</div>
+      <div class="cat-title">${cat.toUpperCase()}</div>
+      <div class="cat-count">${prods.length} producto${prods.length!==1?'s':''}</div>
+    </div>
+    <div class="product-grid">
+      ${prods.map(p=>`
+        <div class="product-card" data-name="${p.nombre.toLowerCase()}" data-sku="${p.codigo}" data-cat="${p.cat}">
+          <div class="product-name">${p.nombre}</div>
+          <div class="product-price">${fmtPrice(p.precio)}</div>
+          <div class="product-sku">${p.codigo}</div>
+        </div>`).join('')}
+    </div>`;
+  main.appendChild(sec);
+});
+
+const searchInput=document.getElementById('search-input');
+const resultCount=document.getElementById('result-count');
+const noResults=document.getElementById('no-results');
+const noTerm=document.getElementById('no-term');
+let activeFilter='all';
+
+function applyFilters(){
+  const q=searchInput.value.trim().toLowerCase();
+  let visible=0;
+  document.querySelectorAll('.product-card').forEach(card=>{
+    const hit=q===''||card.dataset.name.includes(q)||card.dataset.sku.includes(q);
+    const catOk=activeFilter==='all'||card.dataset.cat===activeFilter;
+    const show=hit&&catOk;
+    card.classList.toggle('hidden',!show);
+    if(show)visible++;
+  });
+  document.querySelectorAll('.cat-section').forEach(sec=>{
+    sec.classList.toggle('hidden',sec.querySelectorAll('.product-card:not(.hidden)').length===0);
+  });
+  resultCount.innerHTML=`<em>${visible}</em> producto${visible!==1?'s':''}`;
+  noResults.classList.toggle('visible',visible===0);
+  noTerm.textContent=q;
+}
+
+searchInput.addEventListener('input',applyFilters);
+catNav.addEventListener('click',e=>{
+  const pill=e.target.closest('.cat-pill');
+  if(!pill)return;
+  document.querySelectorAll('.cat-pill').forEach(p=>p.classList.remove('active'));
+  pill.classList.add('active');
+  activeFilter=pill.dataset.cat;
+  if(activeFilter!=='all'){
+    const id=`cat-${activeFilter.replace(/[^a-zA-Z0-9]/g,'-')}`;
+    const sec=document.getElementById(id);
+    if(sec)setTimeout(()=>sec.scrollIntoView({behavior:'smooth',block:'start'}),40);
+  }
+  applyFilters();
+});
+</script>
+</body>
+</html>
